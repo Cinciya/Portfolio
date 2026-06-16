@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cinciya Thomas Melathil — Data Scientist & AI Engineer</title>
+<meta name="description" content="Cinciya Thomas Melathil — Data Scientist & AI Engineer building production-grade AI systems with LLMs, RAG, AI Agents, NLP and Generative AI." />
+<meta name="keywords" content="Data Scientist, AI Engineer, Machine Learning, LLM, RAG, AI Agents, NLP, Generative AI, Bengaluru" />
+<meta name="author" content="Cinciya Thomas Melathil" />
+<meta name="theme-color" content="#060710" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Cinciya Thomas Melathil — Data Scientist & AI Engineer" />
+<meta property="og:description" content="Building production-grade AI systems with LLMs, RAG, AI Agents, NLP and Generative AI." />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Cinciya Thomas Melathil — Data Scientist & AI Engineer" />
+<meta name="twitter:description" content="Building production-grade AI systems with LLMs, RAG, AI Agents, NLP and Generative AI." />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060710'/%3E%3Ctext x='32' y='42' font-size='28' font-family='monospace' fill='%2322d3ee' text-anchor='middle'%3ECM%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* ============================= */
+  /* TOKENS                        */
+  /* ============================= */
+  :root{
+    --bg:#060710;
+    --bg-soft:#0a0c18;
+    --surface: rgba(255,255,255,0.045);
+    --surface-strong: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.09);
+    --border-soft: rgba(255,255,255,0.06);
+    --violet:#8b5cf6;
+    --violet-soft: rgba(139,92,246,0.5);
+    --cyan:#22d3ee;
+    --cyan-soft: rgba(34,211,238,0.5);
+    --amber:#fbbf24;
+    --text:#f3f4f8;
+    --text-muted:#9aa3ba;
+    --text-dim:#5c6480;
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box; scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  ::selection{ background: var(--violet); color:#fff; }
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--bg); }
+  ::-webkit-scrollbar-thumb{ background:linear-gradient(180deg,var(--violet),var(--cyan)); border-radius:10px; }
+
+  :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px; }
+
+  h1,h2,h3,h4,.font-display{ font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em; }
+  .font-mono{ font-family:'JetBrains Mono',monospace; }
+
+  .container-px{ padding-left:1.25rem; padding-right:1.25rem; }
+  @media(min-width:768px){ .container-px{ padding-left:3rem; padding-right:3rem; } }
+
+  section{ position:relative; }
+  .section-pad{ padding-top:6.5rem; padding-bottom:6.5rem; }
+
+  /* eyebrow / section label */
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:.55rem;
+    font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--cyan); margin-bottom:1rem;
+  }
+  .eyebrow::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan); }
+
+  .section-title{ font-size:clamp(1.8rem,3.6vw,2.6rem); font-weight:600; color:var(--text); }
+  .section-sub{ color:var(--text-muted); max-width:640px; margin-top:.75rem; line-height:1.65; }
+
+  /* gradient text */
+  .grad-text{
+    background:linear-gradient(95deg,var(--violet) 0%, var(--cyan) 60%, var(--violet) 100%);
+    background-size:200% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:gradShift 7s linear infinite;
+  }
+  @keyframes gradShift{ to{ background-position:200% center; } }
+
+  /* glass surfaces */
+  .glass{
+    background:var(--surface);
+    border:1px solid var(--border);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-radius:var(--radius);
+  }
+  .glass-strong{
+    background:var(--surface-strong);
+    border:1px solid var(--border);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+  }
+  .glass-hover{ transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease, background .35s ease; }
+  .glass-hover:hover{
+    transform:translateY(-5px);
+    border-color:var(--violet-soft);
+    box-shadow:0 18px 40px -18px rgba(139,92,246,.45);
+    background:var(--surface-strong);
+  }
+
+  /* buttons */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+    font-weight:600; font-size:.92rem; padding:.8rem 1.5rem; border-radius:12px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+    white-space:nowrap;
+  }
+  .btn:active{ transform:scale(.97); }
+  .btn-primary{
+    background:linear-gradient(100deg,var(--violet),var(--cyan));
+    color:#06070d; box-shadow:0 12px 30px -10px rgba(139,92,246,.55);
+  }
+  .btn-primary:hover{ box-shadow:0 16px 38px -8px rgba(34,211,238,.55); transform:translateY(-2px); }
+  .btn-outline{
+    border:1px solid var(--border); color:var(--text); background:var(--surface);
+  }
+  .btn-outline:hover{ border-color:var(--cyan-soft); background:var(--surface-strong); transform:translateY(-2px); }
+  .btn-ghost{ color:var(--text-muted); }
+  .btn-ghost:hover{ color:var(--text); }
+  .btn-icon{
+    width:46px; height:46px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid var(--border); background:var(--surface); transition:all .25s ease;
+  }
+  .btn-icon:hover{ border-color:var(--cyan-soft); transform:translateY(-3px); color:var(--cyan); }
+
+  /* chips */
+  .chip{
+    font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.02em;
+    padding:.4rem .75rem; border-radius:999px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text-muted); display:inline-flex; align-items:center; gap:.4rem;
+    transition:border-color .25s ease, color .25s ease, transform .25s ease;
+  }
+  .chip:hover{ border-color:var(--cyan-soft); color:var(--text); transform:translateY(-2px); }
+
+  /* nav */
+  #site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:60;
+    transition:background .35s ease, border-color .35s ease, padding .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  #site-nav.scrolled{
+    background:rgba(6,7,16,0.72); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-link{ position:relative; color:var(--text-muted); font-size:.9rem; font-weight:500; transition:color .25s ease; }
+  .nav-link::after{
+    content:''; position:absolute; left:0; bottom:-6px; height:1px; width:0%;
+    background:linear-gradient(90deg,var(--violet),var(--cyan)); transition:width .3s ease;
+  }
+  .nav-link:hover{ color:var(--text); }
+  .nav-link:hover::after{ width:100%; }
+
+  /* scroll progress */
+  #scroll-progress{ position:fixed; top:0; left:0; height:3px; width:0%; z-index:70;
+    background:linear-gradient(90deg,var(--violet),var(--cyan)); transition:width .12s linear; }
+
+  /* preloader */
+  #preloader{
+    position:fixed; inset:0; background:var(--bg); z-index:100;
+    display:flex; align-items:center; justify-content:center;
+    transition:opacity .5s ease, visibility .5s ease;
+  }
+  #preloader.hide{ opacity:0; visibility:hidden; }
+  .pre-mark{ font-family:'JetBrains Mono',monospace; font-size:1.1rem; color:var(--cyan); letter-spacing:.3em;
+    animation:prePulse 1.1s ease-in-out infinite; }
+  @keyframes prePulse{ 0%,100%{ opacity:.35; } 50%{ opacity:1; } }
+
+  /* network canvas backgrounds */
+  #network-canvas{ position:fixed; inset:0; width:100%; height:100%; z-index:0; opacity:.55; pointer-events:none; }
+  #hero-canvas{ position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+
+  /* reveal-on-scroll */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+  .reveal-d1{ transition-delay:.08s; } .reveal-d2{ transition-delay:.16s; }
+  .reveal-d3{ transition-delay:.24s; } .reveal-d4{ transition-delay:.32s; }
+
+  /* hero */
+  #hero{ min-height:100vh; display:flex; align-items:center; padding-top:6rem; padding-bottom:3rem; }
+  .status-pill{
+    display:inline-flex; align-items:center; gap:.5rem; padding:.45rem .9rem;
+    border-radius:999px; border:1px solid var(--border); background:var(--surface);
+    font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.05em; color:var(--text-muted);
+  }
+  .pulse-dot{ width:7px; height:7px; border-radius:50%; background:#34d399; position:relative; }
+  .pulse-dot::after{
+    content:''; position:absolute; inset:0; border-radius:50%; background:#34d399;
+    animation:pulseRing 1.8s ease-out infinite;
+  }
+  @keyframes pulseRing{ 0%{ box-shadow:0 0 0 0 rgba(52,211,153,.55);} 100%{ box-shadow:0 0 0 10px rgba(52,211,153,0);} }
+
+  .hero-name{ font-size:clamp(2.4rem,6vw,4.4rem); font-weight:700; line-height:1.04; }
+  .hero-role{ font-size:clamp(1.05rem,2.2vw,1.4rem); color:var(--text-muted); font-weight:500; margin-top:.6rem; }
+
+  .rotator-wrap{ font-family:'JetBrains Mono',monospace; font-size:clamp(.95rem,2vw,1.15rem); margin-top:1.1rem; min-height:1.6em; display:flex; align-items:center; gap:.55rem; color:var(--text-muted); }
+  #rotator{ color:var(--cyan); font-weight:600; transition:opacity .3s ease, transform .3s ease; }
+  #rotator.swap{ opacity:0; transform:translateY(6px); }
+  .cursor-blink{ display:inline-block; width:2px; height:1.1em; background:var(--cyan); animation:blink 1s steps(2) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* avatar / monogram */
+  .avatar-ring{
+    width:min(280px,72vw); height:min(280px,72vw); border-radius:34px; position:relative;
+    background:linear-gradient(155deg,rgba(139,92,246,.18),rgba(34,211,238,.12));
+    border:1px solid var(--border); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 30px 70px -30px rgba(139,92,246,.45);
+  }
+  .avatar-ring::before{
+    content:''; position:absolute; inset:-1px; border-radius:34px; padding:1px;
+    background:linear-gradient(155deg,var(--violet),transparent 40%,var(--cyan));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; opacity:.7;
+  }
+  .avatar-mono{ font-family:'Space Grotesk',sans-serif; font-size:5rem; font-weight:700;
+    background:linear-gradient(135deg,#fff,var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .float-chip{
+    position:absolute; font-family:'JetBrains Mono',monospace; font-size:.7rem; padding:.4rem .7rem;
+    border-radius:10px; background:rgba(10,12,24,.85); border:1px solid var(--border); color:var(--text-muted);
+    animation:floaty 5s ease-in-out infinite;
+  }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
+
+  /* stat counters */
+  .stat-card{ padding:1.4rem 1.2rem; text-align:center; }
+  .stat-num{ font-family:'Space Grotesk',sans-serif; font-size:clamp(1.6rem,3vw,2.1rem); font-weight:700;
+    background:linear-gradient(135deg,#fff,var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .stat-label{ font-size:.78rem; color:var(--text-muted); margin-top:.35rem; line-height:1.4; }
+
+  .scroll-cue{ position:absolute; bottom:1.6rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column;
+    align-items:center; gap:.4rem; color:var(--text-dim); font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.15em; }
+  .scroll-cue .line{ width:1px; height:26px; background:linear-gradient(180deg,var(--cyan),transparent); animation:scrollDown 1.8s ease-in-out infinite; }
+  @keyframes scrollDown{ 0%{ opacity:0; transform:scaleY(0); transform-origin:top;} 40%{opacity:1; transform:scaleY(1); transform-origin:top;} 100%{opacity:0; transform:scaleY(1); transform-origin:bottom;} }
+
+  /* about tag chips */
+  .tag-chip{ font-size:.82rem; padding:.55rem 1rem; }
+
+  /* skills */
+  .skill-card{ padding:1.6rem; }
+  .skill-row{ margin-bottom:1.05rem; }
+  .skill-row:last-child{ margin-bottom:0; }
+  .skill-row-head{ display:flex; justify-content:space-between; font-size:.84rem; margin-bottom:.4rem; color:var(--text-muted); }
+  .skill-track{ height:6px; border-radius:6px; background:rgba(255,255,255,.07); overflow:hidden; }
+  .skill-fill{ height:100%; width:0%; border-radius:6px; background:linear-gradient(90deg,var(--violet),var(--cyan));
+    transition:width 1.1s cubic-bezier(.22,.9,.3,1); }
+
+  /* project filter buttons */
+  .filter-btn{
+    font-family:'JetBrains Mono',monospace; font-size:.78rem; padding:.55rem 1.05rem; border-radius:999px;
+    border:1px solid var(--border); color:var(--text-muted); background:var(--surface); transition:all .25s ease;
+  }
+  .filter-btn.active{ color:#06070d; background:linear-gradient(100deg,var(--violet),var(--cyan)); border-color:transparent; }
+  .filter-btn:not(.active):hover{ border-color:var(--cyan-soft); color:var(--text); }
+
+  /* project card */
+  .project-card{ padding:1.8rem; display:flex; flex-direction:column; height:100%; }
+  .project-card.fade-hide{ display:none; }
+  .project-thumb{
+    height:150px; border-radius:14px; margin-bottom:1.25rem; position:relative; overflow:hidden;
+    border:1px solid var(--border-soft);
+    background:radial-gradient(circle at 30% 20%, rgba(139,92,246,.35), transparent 60%),
+               radial-gradient(circle at 80% 80%, rgba(34,211,238,.3), transparent 55%),
+               #0c0e1a;
+  }
+  .project-thumb svg{ position:absolute; inset:0; width:100%; height:100%; opacity:.9; }
+  .project-num{ position:absolute; top:.8rem; right:1rem; font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--text-dim); }
+
+  /* timeline */
+  .timeline{ position:relative; padding-left:2.1rem; }
+  .timeline::before{ content:''; position:absolute; left:7px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(180deg,var(--violet),var(--cyan) 60%, transparent); }
+  .tl-item{ position:relative; padding-bottom:2.6rem; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-dot{ position:absolute; left:-2.1rem; top:.35rem; width:15px; height:15px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--cyan); box-shadow:0 0 0 4px rgba(34,211,238,.12); }
+  .tl-item.is-current .tl-dot{ background:var(--cyan); box-shadow:0 0 14px var(--cyan); }
+
+  /* certifications */
+  .cert-card{ padding:1.7rem; display:flex; gap:1.1rem; align-items:flex-start; }
+  .cert-icon{ width:52px; height:52px; flex:none; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(34,211,238,.18)); border:1px solid var(--border); }
+
+  /* github stat image cards */
+  .gh-card{ padding:1rem; overflow:hidden; }
+  .gh-card img{ width:100%; display:block; border-radius:10px; }
+
+  /* resume */
+  .resume-list li{ display:flex; gap:.65rem; align-items:flex-start; color:var(--text-muted); font-size:.92rem; line-height:1.6; }
+
+  /* contact */
+  .field{
+    width:100%; background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:.85rem 1rem; color:var(--text); font-size:.92rem; transition:border-color .25s ease, background .25s ease;
+  }
+  .field::placeholder{ color:var(--text-dim); }
+  .field:focus{ border-color:var(--cyan-soft); background:var(--surface-strong); outline:none; }
+  label.field-label{ font-size:.78rem; color:var(--text-muted); margin-bottom:.4rem; display:block; font-family:'JetBrains Mono',monospace; letter-spacing:.04em; }
+
+  /* back to top */
+  #to-top{
+    position:fixed; bottom:1.6rem; right:1.6rem; z-index:50; opacity:0; visibility:hidden; transform:translateY(8px);
+    transition:opacity .3s ease, transform .3s ease, visibility .3s ease;
+  }
+  #to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+
+  hr.divider{ border:none; height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Preloader -->
+<div id="preloader" aria-hidden="true">
+  <span class="pre-mark font-mono">CM // INITIALIZING</span>
+</div>
+
+<!-- scroll progress -->
+<div id="scroll-progress"></div>
+
+<!-- ambient network background across whole page -->
+<canvas id="network-canvas" aria-hidden="true"></canvas>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:rounded">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<nav id="site-nav">
+  <div class="container-px max-w-7xl mx-auto flex items-center justify-between h-20">
+    <a href="#hero" class="font-display font-bold text-lg flex items-center gap-2">
+      <span class="w-9 h-9 rounded-lg glass flex items-center justify-center font-mono text-sm grad-text">CM</span>
+      <span class="hidden sm:inline">Cinciya<span class="text-[var(--text-muted)]">.dev</span></span>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#certifications" class="nav-link">Certifications</a>
+      <a href="#github" class="nav-link">GitHub</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="assets/resume.pdf" download class="btn btn-outline !py-2 !px-4 text-sm">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        Resume
+      </a>
+      <a href="#contact" class="btn btn-primary !py-2 !px-4 text-sm">Contact Me</a>
+    </div>
+
+    <button id="menu-btn" class="lg:hidden btn-icon" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg id="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+
+  <!-- mobile menu -->
+  <div id="mobile-menu" class="lg:hidden hidden glass-strong border-t border-[var(--border-soft)]">
+    <div class="flex flex-col gap-1 px-5 py-4">
+      <a href="#about" class="nav-link py-2 mobile-link">About</a>
+      <a href="#skills" class="nav-link py-2 mobile-link">Skills</a>
+      <a href="#projects" class="nav-link py-2 mobile-link">Projects</a>
+      <a href="#experience" class="nav-link py-2 mobile-link">Experience</a>
+      <a href="#certifications" class="nav-link py-2 mobile-link">Certifications</a>
+      <a href="#github" class="nav-link py-2 mobile-link">GitHub</a>
+      <a href="#resume" class="nav-link py-2 mobile-link">Resume</a>
+      <a href="#contact" class="nav-link py-2 mobile-link">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="container-px">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-[1.15fr_.85fr] gap-14 items-center relative z-10">
+
+    <div>
+      <div class="status-pill reveal in-view">
+        <span class="pulse-dot"></span> AVAILABLE FOR NEW OPPORTUNITIES
+      </div>
+
+      <h1 class="hero-name mt-6 reveal in-view reveal-d1">Cinciya Thomas<br/>Melathil</h1>
+      <p class="hero-role reveal in-view reveal-d2">Data Scientist &amp; AI Engineer</p>
+
+      <div class="rotator-wrap reveal in-view reveal-d2">
+        <span>Building with</span>
+        <span id="rotator" class="font-mono">Machine Learning</span>
+        <span class="cursor-blink"></span>
+      </div>
+
+      <p class="mt-6 text-[var(--text-muted)] leading-relaxed max-w-xl reveal in-view reveal-d3">
+        Building production-grade AI systems that combine Machine Learning, Generative AI, Large Language Models, NLP, AI Agents, and intelligent automation to solve real-world business challenges.
+      </p>
+
+      <div class="flex flex-wrap gap-3 mt-8 reveal in-view reveal-d3">
+        <a href="assets/resume.pdf" download class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Download Resume
+        </a>
+        <a href="#projects" class="btn btn-outline">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+
+      <div class="flex items-center gap-3 mt-7 reveal in-view reveal-d4">
+        <a href="https://github.com/Cinciya" target="_blank" rel="noopener" class="btn-icon" aria-label="GitHub profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.75 2.68 1.25 3.33.95.1-.74.39-1.25.71-1.54-2.56-.29-5.26-1.28-5.26-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.07.78 2.16v3.2c0 .31.21.65.79.55A10.99 10.99 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/cinciya-thomas-melathil-2447a538b" target="_blank" rel="noopener" class="btn-icon" aria-label="LinkedIn profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45C23.2 24 24 23.22 24 22.25V1.75C24 .78 23.2 0 22.22 0Z"/></svg>
+        </a>
+        <a href="mailto:cinciyamelathil0506@gmail.com" class="btn-icon" aria-label="Send email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>
+        </a>
+        <span class="font-mono text-xs text-[var(--text-dim)] hidden sm:inline">Bengaluru, India</span>
+      </div>
+    </div>
+
+    <!-- visual -->
+    <div class="relative flex items-center justify-center reveal in-view reveal-d2">
+      <div class="avatar-ring">
+        <span class="avatar-mono">CM</span>
+        <span class="float-chip" style="top:6%; left:-8%; animation-delay:0s;">PyTorch</span>
+        <span class="float-chip" style="top:70%; left:-12%; animation-delay:1.2s;">LangChain</span>
+        <span class="float-chip" style="top:14%; right:-10%; animation-delay:.6s;">RAG</span>
+        <span class="float-chip" style="bottom:8%; right:-8%; animation-delay:1.8s;">FastAPI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- stat counters -->
+  <div class="max-w-7xl mx-auto w-full mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10 reveal in-view reveal-d4">
+    <div class="glass stat-card glass-hover">
+      <div class="stat-num" data-count="200" data-suffix="K+">0</div>
+      <div class="stat-label">Bitcoin Transactions<br/>Analyzed</div>
+    </div>
+    <div class="glass stat-card glass-hover">
+      <div class="stat-num" data-count="1" data-suffix="M+">0</div>
+      <div class="stat-label">Loan Records<br/>Processed</div>
+    </div>
+    <div class="glass stat-card glass-hover">
+      <div class="stat-num" data-count="5" data-suffix="+">0</div>
+      <div class="stat-label">Production AI<br/>Systems</div>
+    </div>
+    <div class="glass stat-card glass-hover">
+      <div class="stat-num" data-count="10" data-suffix="+">0</div>
+      <div class="stat-label">AI Projects<br/>Built</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue hidden md:flex"><span>SCROLL</span><span class="line"></span></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section-pad container-px">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-[1fr_.85fr] gap-16">
+    <div class="reveal">
+      <span class="eyebrow">About</span>
+      <h2 class="section-title">From curiosity about data<br/>to building AI systems people use.</h2>
+      <p class="mt-6 text-[var(--text-muted)] leading-relaxed">
+        I started my journey in data science with a simple curiosity: understanding how data can solve real business problems and power systems people actually use. That curiosity grew into a deeper focus on AI engineering — not just building models, but shipping complete AI products that are scalable, deployable, and genuinely useful.
+      </p>
+      <p class="mt-4 text-[var(--text-muted)] leading-relaxed">
+        Today I work at the intersection of data science, machine learning, and generative AI — developing production-grade systems that combine predictive modeling, NLP, LLMs, and intelligent automation. My recent work spans financial AI assistants, RAG-powered conversational systems, credit-risk platforms, and AI agent workflows, using tools like FastAPI, Streamlit, LangChain, PyTorch, and XGBoost.
+      </p>
+      <p class="mt-4 text-[var(--text-muted)] leading-relaxed">
+        What excites me most is the shift from static ML models to intelligent systems that can reason, retrieve context, and improve through interaction — and building that in a way that's as reliable in production as it is in a notebook.
+      </p>
+
+      <div class="flex flex-wrap gap-2.5 mt-7">
+        <span class="chip tag-chip">Machine Learning</span>
+        <span class="chip tag-chip">Deep Learning</span>
+        <span class="chip tag-chip">NLP</span>
+        <span class="chip tag-chip">Generative AI</span>
+        <span class="chip tag-chip">LLM Applications</span>
+        <span class="chip tag-chip">AI Agents</span>
+        <span class="chip tag-chip">RAG</span>
+        <span class="chip tag-chip">Explainable AI</span>
+        <span class="chip tag-chip">MLOps</span>
+        <span class="chip tag-chip">FastAPI</span>
+        <span class="chip tag-chip">Cloud Deployment</span>
+        <span class="chip tag-chip">Vector Databases</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 content-start reveal reveal-d2">
+      <div class="glass stat-card glass-hover">
+        <div class="stat-num" data-count="5" data-suffix="">0</div>
+        <div class="stat-label">Internships<br/>Completed</div>
+      </div>
+      <div class="glass stat-card glass-hover">
+        <div class="stat-num" data-count="2" data-suffix="">0</div>
+        <div class="stat-label">Professional<br/>Certifications</div>
+      </div>
+      <div class="glass stat-card glass-hover">
+        <div class="stat-num" data-count="6" data-suffix="+">0</div>
+        <div class="stat-label">AI/ML Domains<br/>Explored</div>
+      </div>
+      <div class="glass p-5 col-span-2 flex items-center gap-3">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2" class="flex-none"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Zm4 2v5c3 2 7 2 10 0v-5"/></svg>
+        <div>
+          <div class="text-sm font-semibold">Master's in Data Science</div>
+          <div class="text-xs text-[var(--text-muted)]">St. Joseph's College (Autonomous), Tiruchirappalli</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="section-pad container-px bg-[var(--bg-soft)]">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal mb-12 max-w-2xl">
+      <span class="eyebrow">Skills</span>
+      <h2 class="section-title">A stack built for shipping AI,<br/>not just prototyping it.</h2>
+      <p class="section-sub">Tools and frameworks I reach for across modeling, generative AI, deployment, and analysis.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="glass skill-card glass-hover reveal">
+        <h3 class="font-display font-semibold mb-4 flex items-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.13.43.5.78.95.96.45.18.95.18 1.6.04H22a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          Machine Learning
+        </h3>
+        <div class="skill-row"><div class="skill-row-head"><span>Scikit-Learn</span></div><div class="skill-track"><div class="skill-fill" data-width="92"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>XGBoost</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>LightGBM / CatBoost</span></div><div class="skill-track"><div class="skill-fill" data-width="78"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>PyTorch</span></div><div class="skill-track"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>TensorFlow</span></div><div class="skill-track"><div class="skill-fill" data-width="72"></div></div></div>
+      </div>
+
+      <div class="glass skill-card glass-hover reveal reveal-d1">
+        <h3 class="font-display font-semibold mb-4 flex items-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 2v10l7 5"/></svg>
+          Generative AI
+        </h3>
+        <div class="skill-row"><div class="skill-row-head"><span>OpenAI / LLMs</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>LangChain / LangGraph</span></div><div class="skill-track"><div class="skill-fill" data-width="88"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>LlamaIndex</span></div><div class="skill-track"><div class="skill-fill" data-width="80"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>RAG &amp; AI Agents</span></div><div class="skill-track"><div class="skill-fill" data-width="92"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>Prompt Engineering</span></div><div class="skill-track"><div class="skill-fill" data-width="93"></div></div></div>
+      </div>
+
+      <div class="glass skill-card glass-hover reveal reveal-d2">
+        <h3 class="font-display font-semibold mb-4 flex items-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+          Data Science
+        </h3>
+        <div class="skill-row"><div class="skill-row-head"><span>Pandas / NumPy</span></div><div class="skill-track"><div class="skill-fill" data-width="95"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>Statistics</span></div><div class="skill-track"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>EDA</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>Feature Engineering</span></div><div class="skill-track"><div class="skill-fill" data-width="88"></div></div></div>
+      </div>
+
+      <div class="glass skill-card glass-hover reveal">
+        <h3 class="font-display font-semibold mb-4 flex items-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          Deployment
+        </h3>
+        <div class="skill-row"><div class="skill-row-head"><span>FastAPI</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>Streamlit</span></div><div class="skill-track"><div class="skill-fill" data-width="86"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>Docker</span></div><div class="skill-track"><div class="skill-fill" data-width="74"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>GitHub Actions</span></div><div class="skill-track"><div class="skill-fill" data-width="68"></div></div></div>
+      </div>
+
+      <div class="glass skill-card glass-hover reveal reveal-d1">
+        <h3 class="font-display font-semibold mb-4 flex items-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+          Databases
+        </h3>
+        <div class="skill-row"><div class="skill-row-head"><span>PostgreSQL / MongoDB</span></div><div class="skill-track"><div class="skill-fill" data-width="78"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>ChromaDB / Pinecone</span></div><div class="skill-track"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>FAISS</span></div><div class="skill-track"><div class="skill-fill" data-width="82"></div></div></div>
+      </div>
+
+      <div class="glass skill-card glass-hover reveal reveal-d2">
+        <h3 class="font-display font-semibold mb-4 flex items-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>
+          Visualization
+        </h3>
+        <div class="skill-row"><div class="skill-row-head"><span>Power BI / Tableau</span></div><div class="skill-track"><div class="skill-fill" data-width="80"></div></div></div>
+        <div class="skill-row"><div class="skill-row-head"><span>Matplotlib / Plotly</span></div><div class="skill-track"><div class="skill-fill" data-width="88"></div></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="section-pad container-px">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal mb-10 max-w-2xl">
+      <span class="eyebrow">Featured Work</span>
+      <h2 class="section-title">Projects that ship, not just notebooks.</h2>
+      <p class="section-sub">Five production-style systems spanning graph AI, generative AI, explainable ML, and agentic automation.</p>
+    </div>
+
+    <div class="flex flex-wrap gap-2.5 mb-9 reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="graph">Graph AI</button>
+      <button class="filter-btn" data-filter="ml">Machine Learning</button>
+      <button class="filter-btn" data-filter="genai">Generative AI</button>
+      <button class="filter-btn" data-filter="agents">AI Agents</button>
+    </div>
+
+    <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Project 1 -->
+      <div class="glass project-card glass-hover reveal" data-category="graph ml">
+        <div class="project-thumb">
+          <span class="project-num">01</span>
+          <svg viewBox="0 0 200 100"><g stroke="var(--cyan)" stroke-width="1" fill="none" opacity=".8">
+            <line x1="30" y1="30" x2="80" y2="20"/><line x1="80" y1="20" x2="140" y2="40"/>
+            <line x1="80" y1="20" x2="100" y2="75"/><line x1="140" y1="40" x2="170" y2="70"/>
+            <line x1="100" y1="75" x2="170" y2="70"/><line x1="30" y1="30" x2="100" y2="75"/>
+          </g><g fill="var(--violet)"><circle cx="30" cy="30" r="4"/><circle cx="80" cy="20" r="4"/><circle cx="140" cy="40" r="4"/></g>
+          <g fill="var(--cyan)"><circle cx="100" cy="75" r="4"/><circle cx="170" cy="70" r="4"/></g></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg leading-snug">Graph Neural Network for Fraud Detection on Bitcoin Transactions</h3>
+        <p class="text-xs text-[var(--text-dim)] font-mono mt-1">May 2026 — Present</p>
+        <ul class="mt-4 space-y-1.5 text-sm text-[var(--text-muted)]">
+          <li>• 200K+ Bitcoin transactions, 46K+ labeled, 165 graph features</li>
+          <li>• GraphSAGE on PyTorch Geometric, benchmarked vs XGBoost</li>
+          <li>• GNNExplainer for model interpretability</li>
+          <li>• Deployed as a FastAPI REST service with Swagger docs</li>
+        </ul>
+        <p class="text-sm text-[var(--text-muted)] mt-4 pt-4 border-t border-[var(--border-soft)]">
+          <span class="text-[var(--cyan)] font-semibold">Impact —</span> learns transaction relationships and network structure to outperform approaches that treat transactions independently.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">GraphSAGE</span><span class="chip">FastAPI</span><span class="chip">NetworkX</span>
+        </div>
+        <a href="https://github.com/Cinciya" target="_blank" rel="noopener" class="btn btn-ghost !px-0 mt-5 text-sm">
+          View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="glass project-card glass-hover reveal reveal-d1" data-category="ml">
+        <div class="project-thumb">
+          <span class="project-num">02</span>
+          <svg viewBox="0 0 200 100"><g stroke="var(--violet)" stroke-width="1" fill="none" opacity=".8">
+            <line x1="20" y1="80" x2="60" y2="40"/><line x1="60" y1="40" x2="110" y2="55"/>
+            <line x1="110" y1="55" x2="150" y2="25"/><line x1="150" y1="25" x2="180" y2="45"/>
+          </g><g fill="var(--cyan)"><circle cx="20" cy="80" r="4"/><circle cx="60" cy="40" r="4"/><circle cx="110" cy="55" r="4"/><circle cx="150" cy="25" r="4"/><circle cx="180" cy="45" r="4"/></g></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg leading-snug">Financial Risk Intelligence Platform</h3>
+        <p class="text-xs text-[var(--text-dim)] font-mono mt-1">Apr 2026 — May 2026</p>
+        <ul class="mt-4 space-y-1.5 text-sm text-[var(--text-muted)]">
+          <li>• 1M+ loan records processed and engineered</li>
+          <li>• XGBoost risk model with ~99% accuracy, 0.9998 ROC-AUC</li>
+          <li>• SHAP explainability for transparent decisions</li>
+          <li>• FastAPI inference + Streamlit dashboard for business users</li>
+        </ul>
+        <p class="text-sm text-[var(--text-muted)] mt-4 pt-4 border-t border-[var(--border-soft)]">
+          <span class="text-[var(--cyan)] font-semibold">Impact —</span> improved borrower risk assessment with explainable, production-style ML.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="chip">XGBoost</span><span class="chip">SHAP</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span>
+        </div>
+        <a href="https://github.com/Cinciya" target="_blank" rel="noopener" class="btn btn-ghost !px-0 mt-5 text-sm">
+          View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="glass project-card glass-hover reveal reveal-d2" data-category="genai agents">
+        <div class="project-thumb">
+          <span class="project-num">03</span>
+          <svg viewBox="0 0 200 100"><g stroke="var(--cyan)" stroke-width="1" fill="none" opacity=".8">
+            <circle cx="100" cy="50" r="28"/><line x1="100" y1="22" x2="100" y2="6"/><line x1="135" y1="50" x2="170" y2="50"/><line x1="65" y1="50" x2="30" y2="50"/>
+          </g><g fill="var(--violet)"><circle cx="100" cy="6" r="4"/><circle cx="170" cy="50" r="4"/><circle cx="30" cy="50" r="4"/></g></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg leading-snug">Multimodal Financial AI Assistant</h3>
+        <p class="text-xs text-[var(--text-dim)] font-mono mt-1">Mar 2026 — Apr 2026 · Novox Edtech</p>
+        <ul class="mt-4 space-y-1.5 text-sm text-[var(--text-muted)]">
+          <li>• OCR + vision LLMs for invoices, receipts, and statements</li>
+          <li>• RAG architecture grounded in historical documents &amp; policies</li>
+          <li>• Semantic search over vector embeddings</li>
+          <li>• Observability for latency, cost, and response quality</li>
+        </ul>
+        <p class="text-sm text-[var(--text-muted)] mt-4 pt-4 border-t border-[var(--border-soft)]">
+          <span class="text-[var(--cyan)] font-semibold">Impact —</span> lets finance teams understand charges and documents through natural conversation.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="chip">RAG</span><span class="chip">Vision LLMs</span><span class="chip">Vector DB</span><span class="chip">OCR</span>
+        </div>
+        <a href="https://github.com/Cinciya" target="_blank" rel="noopener" class="btn btn-ghost !px-0 mt-5 text-sm">
+          View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="glass project-card glass-hover reveal" data-category="ml">
+        <div class="project-thumb">
+          <span class="project-num">04</span>
+          <svg viewBox="0 0 200 100"><g stroke="var(--amber)" stroke-width="1.4" fill="none" opacity=".85">
+            <polyline points="20,80 55,55 90,65 125,30 160,40 185,15"/>
+          </g><g fill="var(--amber)"><circle cx="20" cy="80" r="3.5"/><circle cx="55" cy="55" r="3.5"/><circle cx="90" cy="65" r="3.5"/><circle cx="125" cy="30" r="3.5"/><circle cx="160" cy="40" r="3.5"/><circle cx="185" cy="15" r="3.5"/></g></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg leading-snug">Adaptive Promo Engine — Customer Uplift Modeling</h3>
+        <p class="text-xs text-[var(--text-dim)] font-mono mt-1">Mar 2026 — May 2026</p>
+        <ul class="mt-4 space-y-1.5 text-sm text-[var(--text-muted)]">
+          <li>• RFM feature engineering on retail transaction data</li>
+          <li>• Treatment/control uplift simulation, A/B-style evaluation</li>
+          <li>• XGBoost uplift model for promo targeting</li>
+          <li>• Streamlit dashboard + FastAPI inference</li>
+        </ul>
+        <p class="text-sm text-[var(--text-muted)] mt-4 pt-4 border-t border-[var(--border-soft)]">
+          <span class="text-[var(--cyan)] font-semibold">Impact —</span> improved promotional targeting strategy through uplift-aware machine learning.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="chip">XGBoost</span><span class="chip">RFM</span><span class="chip">Streamlit</span>
+        </div>
+        <a href="https://github.com/Cinciya" target="_blank" rel="noopener" class="btn btn-ghost !px-0 mt-5 text-sm">
+          View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="glass project-card glass-hover reveal reveal-d1" data-category="genai agents">
+        <div class="project-thumb">
+          <span class="project-num">05</span>
+          <svg viewBox="0 0 200 100"><g stroke="var(--violet)" stroke-width="1" fill="none" opacity=".8">
+            <rect x="20" y="35" width="30" height="30" rx="6"/><rect x="85" y="15" width="30" height="30" rx="6"/><rect x="85" y="55" width="30" height="30" rx="6"/><rect x="150" y="35" width="30" height="30" rx="6"/>
+            <line x1="50" y1="50" x2="85" y2="30"/><line x1="50" y1="50" x2="85" y2="70"/><line x1="115" y1="30" x2="150" y2="50"/><line x1="115" y1="70" x2="150" y2="50"/>
+          </g></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg leading-snug">AI Agent Workflow Automation</h3>
+        <p class="text-xs text-[var(--text-dim)] font-mono mt-1">Novox Edtech</p>
+        <ul class="mt-4 space-y-1.5 text-sm text-[var(--text-muted)]">
+          <li>• Multi-agent pipelines built with LangGraph</li>
+          <li>• Tool-calling agents for content generation &amp; assessment</li>
+          <li>• Structured prompt engineering for reliability at scale</li>
+          <li>• Removed manual bottlenecks in operational workflows</li>
+        </ul>
+        <p class="text-sm text-[var(--text-muted)] mt-4 pt-4 border-t border-[var(--border-soft)]">
+          <span class="text-[var(--cyan)] font-semibold">Impact —</span> automated educational content and assessment workflows end-to-end.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="chip">LangGraph</span><span class="chip">AI Agents</span><span class="chip">Prompt Eng.</span>
+        </div>
+        <a href="https://github.com/Cinciya" target="_blank" rel="noopener" class="btn btn-ghost !px-0 mt-5 text-sm">
+          View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- View more card -->
+      <div class="glass project-card glass-hover reveal reveal-d2 items-center justify-center text-center" data-category="all ml genai graph agents">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.6" class="mb-4"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.75 2.68 1.25 3.33.95.1-.74.39-1.25.71-1.54-2.56-.29-5.26-1.28-5.26-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.07.78 2.16v3.2c0 .31.21.65.79.55A10.99 10.99 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+        <h3 class="font-display font-semibold">More on GitHub</h3>
+        <p class="text-sm text-[var(--text-muted)] mt-2">Additional experiments, notebooks, and in-progress builds.</p>
+        <a href="https://github.com/Cinciya" target="_blank" rel="noopener" class="btn btn-outline mt-5">Visit Profile</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="section-pad container-px bg-[var(--bg-soft)]">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.4fr] gap-14">
+    <div class="reveal">
+      <span class="eyebrow">Career Path</span>
+      <h2 class="section-title">Experience &amp; Education</h2>
+      <p class="section-sub">A progression from data analysis into hands-on AI engineering — internships chosen deliberately to build full-stack AI capability.</p>
+    </div>
+
+    <div>
+      <div class="timeline reveal reveal-d1">
+
+        <div class="tl-item is-current">
+          <span class="tl-dot"></span>
+          <div class="glass p-6 glass-hover">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-display font-semibold">AI Engineer Intern</h3>
+              <span class="font-mono text-xs text-[var(--cyan)]">Dec 2025 — Present</span>
+            </div>
+            <p class="text-sm text-[var(--text-muted)] mt-1">Novox Edtech · Kozhikode</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-[var(--text-muted)]">
+              <li>• Architected and shipped LLM-powered features end-to-end, from scoping to deployment</li>
+              <li>• Engineered multi-step AI agent pipelines automating content generation and assessment</li>
+              <li>• Translated Generative AI research into reliable, production-ready modules</li>
+              <li>• Drove feedback loops between model outputs and user behaviour to improve performance</li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="chip">LLMs</span><span class="chip">AI Agents</span><span class="chip">n8n</span><span class="chip">API Integration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="glass p-6 glass-hover">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-display font-semibold">Generative AI &amp; NLP Intern</h3>
+              <span class="font-mono text-xs text-[var(--text-muted)]">Oct 2025 — Nov 2025</span>
+            </div>
+            <p class="text-sm text-[var(--text-muted)] mt-1">Learn Logic AI · Manjeri</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-[var(--text-muted)]">
+              <li>• Built NLP pipelines for classification, semantic search, and information extraction</li>
+              <li>• Architected and evaluated RAG systems to improve grounding and factual accuracy</li>
+              <li>• Benchmarked multiple LLM architectures for an internal model-selection framework</li>
+              <li>• Engineered prompt strategies optimised for accuracy and token efficiency</li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="chip">NLP</span><span class="chip">RAG</span><span class="chip">Hugging Face</span><span class="chip">PyTorch</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="glass p-6 glass-hover">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-display font-semibold">Market Research Analyst</h3>
+              <span class="font-mono text-xs text-[var(--text-muted)]">Jan 2025 — Aug 2025</span>
+            </div>
+            <p class="text-sm text-[var(--text-muted)] mt-1">ThinkCogent · Bengaluru</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="glass p-6 glass-hover">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-display font-semibold">Machine Learning Engineer Intern</h3>
+              <span class="font-mono text-xs text-[var(--text-muted)]">Jan 2024 — Apr 2024</span>
+            </div>
+            <p class="text-sm text-[var(--text-muted)] mt-1">TechCiti Software Consulting Pvt. Ltd. · Bengaluru</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="glass p-6 glass-hover">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-display font-semibold">Data Science Intern</h3>
+              <span class="font-mono text-xs text-[var(--text-muted)]">May 2023 — Jul 2023</span>
+            </div>
+            <p class="text-sm text-[var(--text-muted)] mt-1">AiROBOSOFT Products And Services · Bengaluru</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot" style="border-color:var(--violet);"></span>
+          <div class="glass p-6 glass-hover">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-display font-semibold">Master's Degree, Data Science</h3>
+              <span class="font-mono text-xs text-[var(--text-muted)]">Jul 2022 — Jun 2024</span>
+            </div>
+            <p class="text-sm text-[var(--text-muted)] mt-1">St. Joseph's College (Autonomous), Tiruchirappalli</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot" style="border-color:var(--violet);"></span>
+          <div class="glass p-6 glass-hover">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-display font-semibold">B.Sc. Physics with Computer Applications</h3>
+              <span class="font-mono text-xs text-[var(--text-muted)]">Jul 2019 — Jun 2022</span>
+            </div>
+            <p class="text-sm text-[var(--text-muted)] mt-1">MES College Marampally</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section id="certifications" class="section-pad container-px">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal mb-10 max-w-2xl">
+      <span class="eyebrow">Certifications</span>
+      <h2 class="section-title">Validated, foundational knowledge.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="glass cert-card glass-hover reveal">
+        <div class="cert-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-semibold">Google Data Analytics Professional Certificate</h3>
+          <p class="text-sm text-[var(--text-muted)] mt-1">Issuer: Google · via Coursera</p>
+          <a href="https://linkedin.com/in/cinciya-thomas-melathil-2447a538b/details/certifications/" target="_blank" rel="noopener" class="btn btn-ghost !px-0 mt-3 text-sm">
+            View Credential <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="glass cert-card glass-hover reveal reveal-d1">
+        <div class="cert-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-semibold">Associate AI Engineer For Data Scientists</h3>
+          <p class="text-sm text-[var(--text-muted)] mt-1">Professional certification</p>
+          <a href="https://linkedin.com/in/cinciya-thomas-melathil-2447a538b/details/certifications/" target="_blank" rel="noopener" class="btn btn-ghost !px-0 mt-3 text-sm">
+            View Credential <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GITHUB ============ -->
+<section id="github" class="section-pad container-px bg-[var(--bg-soft)]">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-xl">
+        <span class="eyebrow">Open Source</span>
+        <h2 class="section-title">GitHub Activity</h2>
+        <p class="section-sub">Live stats pulled directly from <span class="font-mono text-[var(--cyan)]">github.com/Cinciya</span>.</p>
+      </div>
+      <a href="https://github.com/Cinciya" target="_blank" rel="noopener" class="btn btn-primary">Visit Full Profile</a>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-5">
+      <div class="glass gh-card glass-hover reveal">
+        <img loading="lazy" alt="GitHub stats for Cinciya" src="https://github-readme-stats.vercel.app/api?username=Cinciya&show_icons=true&theme=dark&hide_border=true&bg_color=00000000&title_color=8b5cf6&icon_color=22d3ee&text_color=cbd5e1" />
+      </div>
+      <div class="glass gh-card glass-hover reveal reveal-d1">
+        <img loading="lazy" alt="Top languages for Cinciya" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Cinciya&layout=compact&theme=dark&hide_border=true&bg_color=00000000&title_color=8b5cf6&text_color=cbd5e1" />
+      </div>
+      <div class="glass gh-card glass-hover reveal reveal-d2 lg:col-span-2">
+        <img loading="lazy" alt="GitHub contribution graph for Cinciya" src="https://ghchart.rshah.org/8b5cf6/Cinciya" style="width:100%;" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESUME ============ -->
+<section id="resume" class="section-pad container-px">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <span class="eyebrow">Resume</span>
+      <h2 class="section-title">The full picture, in one document.</h2>
+      <p class="section-sub">A concise, ATS-friendly summary of experience, skills, and education — ready for recruiters and hiring managers.</p>
+
+      <ul class="resume-list mt-7 space-y-3">
+        <li><svg width="16" height="16" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> 5 internships across data science, ML engineering, and AI engineering</li>
+        <li><svg width="16" height="16" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Production AI systems built with LLMs, RAG, and AI agents</li>
+        <li><svg width="16" height="16" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Master's in Data Science, St. Joseph's College (Autonomous)</li>
+        <li><svg width="16" height="16" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Google Data Analytics &amp; Associate AI Engineer certifications</li>
+      </ul>
+
+      <div class="flex flex-wrap gap-3 mt-8">
+        <a href="assets/resume.pdf" download class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Download Resume
+        </a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">View Resume</a>
+      </div>
+    </div>
+
+    <div class="glass p-3 reveal reveal-d2">
+      <div class="rounded-2xl border border-[var(--border-soft)] bg-[#0c0e1a] aspect-[3/4] flex flex-col items-center justify-center gap-3 p-8 text-center">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+        <p class="font-display font-semibold">Cinciya_Thomas_Melathil_Resume.pdf</p>
+        <p class="text-xs text-[var(--text-dim)] font-mono">Add your resume file at /assets/resume.pdf</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section-pad container-px bg-[var(--bg-soft)]">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-[.85fr_1.15fr] gap-14">
+
+    <div class="reveal">
+      <span class="eyebrow">Contact</span>
+      <h2 class="section-title">Let's build something intelligent together.</h2>
+      <p class="section-sub">Currently open to opportunities in:</p>
+      <div class="flex flex-wrap gap-2.5 mt-4">
+        <span class="chip tag-chip">Data Science</span>
+        <span class="chip tag-chip">ML Engineering</span>
+        <span class="chip tag-chip">AI Engineering</span>
+        <span class="chip tag-chip">Generative AI</span>
+        <span class="chip tag-chip">NLP Engineering</span>
+      </div>
+
+      <div class="status-pill mt-7"><span class="pulse-dot"></span> OPEN TO OPPORTUNITIES</div>
+
+      <div class="mt-8 space-y-4">
+        <a href="mailto:cinciyamelathil0506@gmail.com" class="flex items-center gap-3 text-sm text-[var(--text-muted)] hover:text-[var(--text)] transition">
+          <span class="btn-icon !w-10 !h-10"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg></span>
+          cinciyamelathil0506@gmail.com
+        </a>
+        <a href="https://linkedin.com/in/cinciya-thomas-melathil-2447a538b" target="_blank" rel="noopener" class="flex items-center gap-3 text-sm text-[var(--text-muted)] hover:text-[var(--text)] transition">
+          <span class="btn-icon !w-10 !h-10"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45C23.2 24 24 23.22 24 22.25V1.75C24 .78 23.2 0 22.22 0Z"/></svg></span>
+          linkedin.com/in/cinciya-thomas-melathil
+        </a>
+        <a href="https://github.com/Cinciya" target="_blank" rel="noopener" class="flex items-center gap-3 text-sm text-[var(--text-muted)] hover:text-[var(--text)] transition">
+          <span class="btn-icon !w-10 !h-10"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.75 2.68 1.25 3.33.95.1-.74.39-1.25.71-1.54-2.56-.29-5.26-1.28-5.26-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.07.78 2.16v3.2c0 .31.21.65.79.55A10.99 10.99 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg></span>
+          github.com/Cinciya
+        </a>
+        <div class="flex items-center gap-3 text-sm text-[var(--text-muted)]">
+          <span class="btn-icon !w-10 !h-10"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          Bengaluru, Karnataka, India
+        </div>
+      </div>
+    </div>
+
+    <form id="contact-form" class="glass p-7 md:p-9 reveal reveal-d2" novalidate>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div>
+          <label class="field-label" for="cf-name">Name</label>
+          <input class="field" id="cf-name" name="name" type="text" placeholder="Your full name" required />
+        </div>
+        <div>
+          <label class="field-label" for="cf-email">Email</label>
+          <input class="field" id="cf-email" name="email" type="email" placeholder="you@email.com" required />
+        </div>
+      </div>
+      <div class="mt-5">
+        <label class="field-label" for="cf-subject">Subject</label>
+        <input class="field" id="cf-subject" name="subject" type="text" placeholder="What's this about?" required />
+      </div>
+      <div class="mt-5">
+        <label class="field-label" for="cf-message">Message</label>
+        <textarea class="field" id="cf-message" name="message" rows="5" placeholder="Tell me a bit about the opportunity or project..." required></textarea>
+      </div>
+      <button type="submit" id="cf-submit" class="btn btn-primary w-full mt-6">
+        Send Message
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
+      </button>
+      <p id="cf-status" class="text-sm text-center mt-4 min-h-[1.2em]" role="status" aria-live="polite"></p>
+    </form>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="container-px pt-16 pb-10 border-t border-[var(--border-soft)] relative z-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between gap-8">
+      <div class="max-w-sm">
+        <a href="#hero" class="font-display font-bold text-lg flex items-center gap-2">
+          <span class="w-9 h-9 rounded-lg glass flex items-center justify-center font-mono text-sm grad-text">CM</span>
+          Cinciya Thomas Melathil
+        </a>
+        <p class="text-sm text-[var(--text-muted)] mt-4 leading-relaxed">Building production-grade AI systems — Machine Learning, Generative AI, LLMs, NLP, and AI Agents that solve real-world problems.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-x-10 gap-y-6">
+        <div>
+          <p class="font-mono text-xs text-[var(--text-dim)] uppercase tracking-widest mb-3">Navigate</p>
+          <ul class="space-y-2 text-sm text-[var(--text-muted)]">
+            <li><a href="#about" class="hover:text-[var(--cyan)] transition">About</a></li>
+            <li><a href="#projects" class="hover:text-[var(--cyan)] transition">Projects</a></li>
+            <li><a href="#experience" class="hover:text-[var(--cyan)] transition">Experience</a></li>
+            <li><a href="#contact" class="hover:text-[var(--cyan)] transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-mono text-xs text-[var(--text-dim)] uppercase tracking-widest mb-3">Connect</p>
+          <ul class="space-y-2 text-sm text-[var(--text-muted)]">
+            <li><a href="https://github.com/Cinciya" target="_blank" rel="noopener" class="hover:text-[var(--cyan)] transition">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/cinciya-thomas-melathil-2447a538b" target="_blank" rel="noopener" class="hover:text-[var(--cyan)] transition">LinkedIn</a></li>
+            <li><a href="mailto:cinciyamelathil0506@gmail.com" class="hover:text-[var(--cyan)] transition">Email</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider my-8" />
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-[var(--text-dim)] font-mono">
+      <span>© <span id="year"></span> Cinciya Thomas Melathil. All rights reserved.</span>
+      <span>Built with HTML, Tailwind CSS &amp; Framer-style motion.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- back to top -->
+<button id="to-top" class="btn-icon" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- EmailJS (optional — see CONFIG below to enable real sending) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+/* ============================================================
+   CONFIG — replace with your own EmailJS credentials to enable
+   real email delivery from the contact form. Until then, the
+   form gracefully falls back to opening the visitor's mail app.
+   Get free credentials at https://www.emailjs.com
+============================================================ */
+const EMAILJS_CONFIG = {
+  serviceId: 'YOUR_SERVICE_ID',
+  templateId: 'YOUR_TEMPLATE_ID',
+  publicKey: 'YOUR_PUBLIC_KEY'
+};
+try {
+  if (window.emailjs && EMAILJS_CONFIG.publicKey !== 'YOUR_PUBLIC_KEY') {
+    emailjs.init(EMAILJS_CONFIG.publicKey);
+  }
+} catch (e) { /* EmailJS not configured yet — safe to ignore */ }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Preloader ---------- */
+  const preloader = document.getElementById('preloader');
+  window.addEventListener('load', () => {
+    setTimeout(() => preloader.classList.add('hide'), reduceMotion ? 0 : 500);
+  });
+
+  /* ---------- Footer year ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- Nav scroll state ---------- */
+  const nav = document.getElementById('site-nav');
+  const toTop = document.getElementById('to-top');
+  const progress = document.getElementById('scroll-progress');
+  let ticking = false;
+  function onScroll(){
+    const scrollY = window.scrollY;
+    nav.classList.toggle('scrolled', scrollY > 30);
+    toTop.classList.toggle('show', scrollY > 600);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if(!ticking){ requestAnimationFrame(onScroll); ticking = true; }
+  });
+  onScroll();
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior: reduceMotion ? 'auto':'smooth'}));
+
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!isOpen));
+  });
+  document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* ---------- Rotating keywords ---------- */
+  const words = ['Machine Learning','Generative AI','LLM Engineering','AI Agents','NLP','RAG Systems','MLOps'];
+  const rotator = document.getElementById('rotator');
+  let wi = 0;
+  if(!reduceMotion){
+    setInterval(() => {
+      rotator.classList.add('swap');
+      setTimeout(() => {
+        wi = (wi + 1) % words.length;
+        rotator.textContent = words[wi];
+        rotator.classList.remove('swap');
+      }, 280);
+    }, 2400);
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  if(reduceMotion){
+    revealEls.forEach(el => el.classList.add('in-view'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+  }
+
+  /* ---------- Counters ---------- */
+  function animateCounter(el){
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const isDecimal = !Number.isInteger(target);
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = (isDecimal ? val.toFixed(1) : Math.round(val)) + suffix;
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const counterEls = document.querySelectorAll('.stat-num');
+  if(reduceMotion){
+    counterEls.forEach(el => el.textContent = el.dataset.count + (el.dataset.suffix||''));
+  } else {
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counterEls.forEach(el => counterObserver.observe(el));
+  }
+
+  /* ---------- Skill bars ---------- */
+  const skillFills = document.querySelectorAll('.skill-fill');
+  if(reduceMotion){
+    skillFills.forEach(el => el.style.width = el.dataset.width + '%');
+  } else {
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.style.width = entry.target.dataset.width + '%';
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    skillFills.forEach(el => skillObserver.observe(el));
+  }
+
+  /* ---------- Project filter ---------- */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('#project-grid .project-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      projectCards.forEach(card => {
+        const cats = card.dataset.category || '';
+        const show = filter === 'all' || cats.split(' ').includes(filter);
+        card.classList.toggle('fade-hide', !show);
+      });
+    });
+  });
+
+  /* ---------- Contact form ---------- */
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('cf-status');
+  const submitBtn = document.getElementById('cf-submit');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('cf-name').value.trim();
+    const email = document.getElementById('cf-email').value.trim();
+    const subject = document.getElementById('cf-subject').value.trim();
+    const message = document.getElementById('cf-message').value.trim();
+
+    if(!name || !email || !subject || !message){
+      statusEl.textContent = 'Please fill in every field before sending.';
+      statusEl.style.color = '#fb7185';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    const originalLabel = submitBtn.innerHTML;
+    submitBtn.innerHTML = 'Sending…';
+
+    const canUseEmailJS = window.emailjs && EMAILJS_CONFIG.publicKey !== 'YOUR_PUBLIC_KEY';
+
+    if(canUseEmailJS){
+      try {
+        await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, { name, email, subject, message });
+        statusEl.textContent = 'Message sent — thank you! I will get back to you soon.';
+        statusEl.style.color = '#34d399';
+        form.reset();
+      } catch (err){
+        statusEl.textContent = 'Something went wrong sending the message. Please email me directly instead.';
+        statusEl.style.color = '#fb7185';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalLabel;
+      }
+    } else {
+      const mailBody = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+      window.location.href = `mailto:cinciyamelathil0506@gmail.com?subject=${encodeURIComponent(subject)}&body=${mailBody}`;
+      statusEl.textContent = 'Opening your mail app to send this message…';
+      statusEl.style.color = '#94a3b8';
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalLabel;
+    }
+  });
+
+  /* ---------- Network canvas (ambient, page-wide) ---------- */
+  function setupNetwork(canvasId, opts){
+    const canvas = document.getElementById(canvasId);
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w,h,nodes;
+    const count = opts.count;
+
+    function resize(){
+      w = canvas.width = canvas.offsetWidth || window.innerWidth;
+      h = canvas.height = canvas.offsetHeight || (opts.fullPage ? document.documentElement.scrollHeight : window.innerHeight);
+    }
+    function init(){
+      resize();
+      nodes = Array.from({length: count}, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * opts.speed, vy: (Math.random() - 0.5) * opts.speed
+      }));
+    }
+    function step(){
+      ctx.clearRect(0,0,w,h);
+      nodes.forEach(n => {
+        n.x += n.vx; n.y += n.vy;
+        if(n.x < 0 || n.x > w) n.vx *= -1;
+        if(n.y < 0 || n.y > h) n.vy *= -1;
+      });
+      for(let i=0;i<nodes.length;i++){
+        for(let j=i+1;j<nodes.length;j++){
+          const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if(dist < opts.linkDist){
+            ctx.strokeStyle = `rgba(139,92,246,${(1 - dist/opts.linkDist) * opts.lineAlpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+          }
+        }
+      }
+      nodes.forEach(n => {
+        ctx.beginPath(); ctx.arc(n.x, n.y, opts.r, 0, Math.PI*2);
+        ctx.fillStyle = opts.dotColor; ctx.fill();
+      });
+      if(!reduceMotion) requestAnimationFrame(step);
+    }
+    init();
+    window.addEventListener('resize', () => { resize(); });
+    if(reduceMotion){ step(); } else { step(); }
+  }
+
+  setupNetwork('hero-canvas', { count: 26, speed: .18, linkDist: 150, lineAlpha: .5, r: 2, dotColor: 'rgba(34,211,238,.85)', fullPage:false });
+  setupNetwork('network-canvas', { count: 46, speed: .07, linkDist: 130, lineAlpha: .14, r: 1.4, dotColor: 'rgba(139,92,246,.45)', fullPage:true });
+
+});
+</script>
+
+</body>
+</html>
